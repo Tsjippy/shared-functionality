@@ -137,6 +137,9 @@ class FileUploader extends FileUploadHtml
         }
     }
 
+    /**
+     * Moves the uploaded file to its final destination
+     */
     public function moveFile()
     {
         //Move the file if it does not already exist
@@ -159,9 +162,19 @@ class FileUploader extends FileUploadHtml
          */
         $path    = apply_filters('tsjippy-file-upload-path', $this->targetFile);
 
-        array_push($this->filesArr, ['url' => TSJIPPY\pathToUrl($path), 'fileName' => $this->fileName]);
+        array_push(
+            $this->filesArr, 
+            [
+                'path'      => $path,
+                'url'       => TSJIPPY\pathToUrl($path), 
+                'fileName'  => $this->fileName
+            ]
+        );
     }
 
+    /**
+     * Adds the uploaded file information to the database
+     */
     public function addToDb()
     {
 

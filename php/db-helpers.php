@@ -299,7 +299,8 @@ function updateDbValue($table, $data, $where, $format, $whereFormat, $group){
  */
 function getFromDb($cacheKey, $group, $query, ...$args)
 {
-    $value = wp_cache_get($cacheKey, $group, false, $found);
+    $args   = array_filter($args);
+    $value  = wp_cache_get($cacheKey, $group, false, $found);
 
     if ($found) {
         return map_deep( $value, "maybe_unserialize" );
