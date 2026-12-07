@@ -5,12 +5,19 @@
 ### Added
 
 ### Changed
+
+### Fixed
+
+### Updated
+
+## [11.3.8] - 2026-12-07
+
+
+### Changed
 - security bug
 
 ### Fixed
 - remove empty args from getFromDb
-
-### Updated
 
 ## [11.3.7] - 2026-11-27
 
