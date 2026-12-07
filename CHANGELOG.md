@@ -5,6 +5,7 @@
 ### Added
 
 ### Changed
+- security bug
 
 ### Fixed
 - remove empty args from getFromDb
