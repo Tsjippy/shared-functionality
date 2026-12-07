@@ -7,6 +7,7 @@
 ### Changed
 
 ### Fixed
+- remove empty args from getFromDb
 
 ### Updated
 
