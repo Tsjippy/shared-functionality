@@ -116,6 +116,10 @@ function displayChildren($attributes)
         }
     }
 
+    if(!current_user_can( 'view_post', $parentId ) ){
+        return;
+    }
+
     if(empty($html)){
         if (has_post_parent($parentId)) {
             if ($attributes['grantparents']) {
