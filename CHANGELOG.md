@@ -7,6 +7,7 @@
 ### Changed
 
 ### Fixed
+- file upload nonce when editing previous upload
 
 ### Updated
 
