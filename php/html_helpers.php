@@ -9,11 +9,11 @@ if (! defined('ABSPATH')) exit;
 /**
  * Adds an element to a DOM Document Node
  *
- * @param    string                $type           The type of html element to add
- * @param    string|\DOMELement    $parent         The parent node to append to, default empty for a new DOM
- * @param    array                 $attributes     The html attributes for the element
- * @param    string                $textContent    The text for the element
- * @param    string                $position       One of beforeBegin, afterBegin, beforeEnd, afterEnd. Default beforeEnd
+ * @param    string                             $type           The type of html element to add
+ * @param    string|\DOMELement|\DOMDocument    $parent         The parent node to append to, default empty for a new DOM
+ * @param    array                              $attributes     The html attributes for the element
+ * @param    string                             $textContent    The text for the element
+ * @param    string                             $position       One of beforeBegin, afterBegin, beforeEnd, afterEnd. Default beforeEnd
  * 
  * @return   WP_Error|\DOMELement
  */

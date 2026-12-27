@@ -317,6 +317,7 @@ class FileUploadHtml
         }
         
         echo $dom->saveHTML();
+        return true;
     }
 
     /**
