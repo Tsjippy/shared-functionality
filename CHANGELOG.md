@@ -7,9 +7,14 @@
 ### Changed
 
 ### Fixed
-- file upload nonce when editing previous upload
 
 ### Updated
+
+## [11.3.9] - 2026-12-27
+
+
+### Fixed
+- file upload nonce when editing previous upload
 
 ## [11.3.8] - 2026-12-07
 
