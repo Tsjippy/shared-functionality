@@ -68,7 +68,7 @@ function ajaxUploadFiles()
         $values = array_values($values)[0];
     }
 
-    $html         = $fileUploader->getUploadHtml(inputName: $name, targetDir: $fileUploader->targetDir, multiple: $multiple, metaKey: $fileUploader->metaKey ?? '', value: $values, options: json_decode($settings['options'] ?? [], TRUE));
+    $html         = $fileUploader->getUploadHtml(inputName: $name, targetDir: $fileUploader->targetDir, multiple: $multiple, metaKey: $fileUploader->metaKey ?? '', value: $values, options: json_decode($settings['options'] ?? "[]", TRUE));
     // phpcs:enable
 
     if(count($fileUploader->filesArr) > 1){
@@ -84,3 +84,17 @@ function ajaxUploadFiles()
 
     wp_die();
 }
+
+add_filter('tsjippy_forms_get_input_html', function($html, $block, $formTable) {
+    /**
+     * This is the html for a file upload block, we need to check if the defer-upload class is present and remove it if it is, this is because the file upload script will be loaded in the form table script and we don't want to load it twice
+     */
+    if(str_contains($html,'defer-upload')){
+        $html   = str_replace("defer-upload", "", $html);
+
+        // Add the file upload nonce
+        $html   = str_replace('><input type="file"', '><input type="hidden" name="nonce" value="' . wp_create_nonce('file-upload') . '"><input type="file" class="file-upload"', $html);
+    }
+
+    return $html;
+}, 10, 3);

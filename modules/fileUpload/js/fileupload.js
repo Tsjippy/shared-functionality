@@ -63,6 +63,7 @@ async function startFileUpload(target) {
 
   //Add the ajax action name
   formData.append("action", "tsjippy-upload-files");
+  formData.append("nonce", data.restNonce);
 
   //Loop over the dataset attributes and add them to data
   target.parentNode.querySelectorAll("input").forEach((input) => {
