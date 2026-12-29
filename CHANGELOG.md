@@ -7,9 +7,14 @@
 ### Changed
 
 ### Fixed
-- do not display usernames when not logged in
 
 ### Updated
+
+## [11.4.0] - 2026-12-29
+
+
+### Fixed
+- do not display usernames when not logged in
 
 ## [11.3.9] - 2026-12-27
 
