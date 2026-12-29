@@ -7,6 +7,7 @@
 ### Changed
 
 ### Fixed
+- do not display usernames when not logged in
 
 ### Updated
 
