@@ -21,11 +21,11 @@ function blockInit()
     register_block_type(
         'tsjippy/displayname',
         array(
-            'title'           => __( 'Display Name', 'tsjippy' ),
+            'title'           => __( 'Display Name', '%TEXTDOMAIN%' ),
             'apiVersion' => 3,
             'attributes'      => array(
                 'size'    => array(
-                    'label'   => __( 'Size', 'tsjippy' ),
+                    'label'   => __( 'Size', '%TEXTDOMAIN%' ),
                     'type'    => 'string',
                     'enum'    => array( 'small', 'medium', 'large' ),
                     'default' => 'medium',
@@ -74,7 +74,7 @@ function displayCategories($attributes)
         'taxonomy'             => $taxonomy,
         'current_category'    => get_queried_object()->term_id,
         'show_count'        => $args['count'],
-        'title_li'             => '<h4>' . __('Categories', 'tsjippy-theme') . '</h4>'
+        'title_li'             => '<h4>' . __('Categories', '%TEXTDOMAIN%') . '</h4>'
     ));
 }
 

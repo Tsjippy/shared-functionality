@@ -282,6 +282,13 @@ function displayProfilePicture($userId, $size = [50, 50], $showDefault = true, $
  */
 function userSelect($title = '', $onlyAdults = false, $families = false, $class = '', $id = 'user-selection', $args = [], $userId = '', $excludeIds = [1], $type = 'select', $listId = '', $multiple = false, $echo = false)
 {
+    /**
+     * Do not return a list of users when not logged in, this is a security risk and can be used to enumerate users
+     */
+    if(!is_user_logged_in()){
+        return '';
+    }
+
     wp_enqueue_script_module('@tsjippy/user_select_script');
 
     if (!$echo) {

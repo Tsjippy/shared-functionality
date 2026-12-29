@@ -30,8 +30,9 @@ function uploadRestApiInit()
 
 function removeDocumentPermissions()
 {
-    // The nonce action includes the file name
-    // A valid nonce is only valid for one file
+    /** The nonce action includes the file name
+     * A valid nonce is only valid for one file
+     */ 
     // phpcs:ignore
     $verified   = TSJIPPY\verifyNonce('nonce', "file-delete-" . TSJIPPY\sanitize($_POST['url']));
 
@@ -78,6 +79,9 @@ function removeDocumentPermissions()
                 return true;
             }
         }
+    }elseif (is_numeric($_POST['libraryid'] ?? '')) {
+        // phpcs:ignore
+        return current_user_can('edit_post', $_POST['libraryid']);
     }
 
     /**
@@ -116,7 +120,7 @@ function removeDocument()
     // phpcs:ignore
     if (is_numeric($_POST['libraryid'] ?? '')) {
         // phpcs:ignore
-        wp_delete_attachment((int) $_POST['libraryid']);
+        wp_delete_attachment($_POST['libraryid']);
     } else {
         // phpcs:ignore
         wp_delete_file(TSJIPPY\urlToPath(TSJIPPY\sanitize($_POST['url'], 'url')));
