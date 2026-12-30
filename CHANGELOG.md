@@ -7,10 +7,15 @@
 ### Changed
 
 ### Fixed
-- do not display usernames when not logged in
-- file delete security bug
 
 ### Updated
+
+## [11.4.1] - 2026-12-30
+
+
+### Fixed
+- do not display usernames when not logged in
+- file delete security bug
 
 ## [11.3.9] - 2026-12-27
 
