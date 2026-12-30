@@ -104,7 +104,7 @@ jobs:
             PLUGIN=${{ steps.prefix.outputs.prefix }}${{ github.event.repository.name }}
 
             zip -r "WP-$PLUGIN.zip" "$PLUGIN" \
-              -x "*/github/*" "*other/*" "*/pro-*.php" "*debug.php" "*dev.php"
+              -x "*/github/*" "*other/*" "*/pro-*.php" "*debug.php" "*dev.php" "*.cmd" "*.py" "*.xml" "*.lock" "*.db" "*.md" "*.code-workspace" "*/.vscode/*" "*/.git/*" "*/scripts/*"
 
         - name: Release
           uses: softprops/action-gh-release@v3

@@ -45,14 +45,14 @@ function customDescription($res, $action, $args)
         $repo, 
         [
             'active_installs'    => 2,
-            'donate_link'        => 'harmseninnigeria.nl',
+            'donate_link'        => 'harmsenopmissie.nl',
             'rating'             => 5,
             'ratings'            => [4, 5, 5, 5, 5, 5],
             'banners'            => [
                 'high'   => TSJIPPY\PICTURESURL . "/banner-1544x500.jpg",
                 'low'    => TSJIPPY\PICTURESURL . "/banner-772x250.jpg"
             ],
-            'tested'             => '6.6.2'
+            'tested'             => '7.2'
         ]
     );
 }

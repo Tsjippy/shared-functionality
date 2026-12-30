@@ -30,11 +30,14 @@ function uploadRestApiInit()
 
 function removeDocumentPermissions()
 {
+    $url        = TSJIPPY\sanitize($_POST['url'] ?? '');
+    $libraryId  = TSJIPPY\sanitize($_POST['libraryid'] ?? '');
+
     /** The nonce action includes the file name
      * A valid nonce is only valid for one file
      */ 
     // phpcs:ignore
-    $verified   = TSJIPPY\verifyNonce('nonce', "file-delete-" . TSJIPPY\sanitize($_POST['url']));
+    $verified   = TSJIPPY\verifyNonce('nonce', "file-delete-$url");
 
     if (!$verified) {
         return false;
@@ -49,9 +52,16 @@ function removeDocumentPermissions()
     }
 
     /**
+     * Check permission for a specific library file
+     */
+    if (is_numeric($libraryId)) {
+        // phpcs:ignore
+        return current_user_can('edit_post', $libraryId);
+    }
+
+    /**
      * The file is stored in our meta data
      */
-    // phpcs:ignore
     if(!empty($_POST['metakey'])){
         // phpcs:ignore
         $metaKey    = TSJIPPY\sanitize($_POST['metakey']);
@@ -71,17 +81,14 @@ function removeDocumentPermissions()
             // Its a library file
             if(is_numeric($value)){
                 // phpcs:ignore
-                if(wp_get_attachment_url($value) == $_POST['url']){
-                    return true;
+                if(wp_get_attachment_url($value) == $url){
+                    return current_user_can('edit_post', $value);
                 }
             // phpcs:ignore
-            }elseif($value == $_POST['url']){
+            }elseif($value == $url){
                 return true;
             }
         }
-    }elseif (is_numeric($_POST['libraryid'] ?? '')) {
-        // phpcs:ignore
-        return current_user_can('edit_post', $_POST['libraryid']);
     }
 
     /**

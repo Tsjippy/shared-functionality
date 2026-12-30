@@ -5,8 +5,8 @@
  * Description:          Shared functionality for a bundle of 34 plugins
  * Version:              11.4.0
  * Author:               Ewald Harmsen
- * Author URI:            https://harmseninnigeria.nl
- * Requires at least:    6.3
+ * Author URI:           https://harmsenopmissie.nl
+ * Requires at least:    7.0
  * Requires PHP:         8.3
  * Plugin URI:           https://github.com/Tsjippy/shared-functionality/
  * Tested:               7.2
