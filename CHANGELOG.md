@@ -5,13 +5,20 @@
 ### Added
 
 ### Changed
+
+### Fixed
+
+### Updated
+
+## [11.4.2] - 2026-12-30
+
+
+### Changed
 - js update
 
 ### Fixed
 - do not display usernames when not logged in
 - file delete security bug
-
-### Updated
 
 ## [11.3.9] - 2026-12-27
 
