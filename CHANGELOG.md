@@ -5,6 +5,7 @@
 ### Added
 
 ### Changed
+- js update
 
 ### Fixed
 - do not display usernames when not logged in
