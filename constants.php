@@ -30,6 +30,7 @@ define(__NAMESPACE__ . '\PLUGINSLUGS', [
     'html-email' => 1,
     'forms' => 1,
     'frontend-posting' => 1,
+    'github' => 1,
     'heic-to-jpeg' => 1,
     'library' => 1,
     'locations' => 1,
