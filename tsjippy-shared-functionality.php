@@ -3,7 +3,7 @@
 /**
  * Plugin Name:          shared-functionality-loader
  * Description:          Shared functionality for a bundle of 34 plugins
- * Version:              11.4.2
+ * Version:              11.4.3
  * Author:               Ewald Harmsen
  * Author URI:           https://harmsenopmissie.nl
  * Requires at least:    7.0

@@ -7,9 +7,14 @@
 ### Changed
 
 ### Fixed
-- save github settings
 
 ### Updated
+
+## [11.4.3] - 2026-12-31
+
+
+### Fixed
+- save github settings
 
 ## [11.4.2] - 2026-12-30
 
