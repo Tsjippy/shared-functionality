@@ -224,7 +224,7 @@ def create_readme():
     else:
         readme = f"=== {info['Theme Name']} ===\n"
 
-        shutil.rmtree('./shared-functionality', ignore_errors = False)
+        #shutil.rmtree('./shared-functionality', ignore_errors = False)
 
     readme += "Contributors: tsjippy\n"
     readme += "Donate link: https://www.harmseninnigeria.nl/\n"
