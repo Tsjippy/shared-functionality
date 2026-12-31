@@ -98,7 +98,7 @@ def update_plugin_file():
 
     # replace with new
     try:
-        oldVersion = re.search(r'Tested:[ \t]*([\d.]+)', plugin_file_contents).group(1)
+        oldVersion = re.search(r'Tested(?: up to)?:[ \t]*([\d.]+)', plugin_file_contents).group(1)
     except Exception as e:
         print(f"{plugin} does not have a 'Tested' entry")
         exit()
