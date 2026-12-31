@@ -14,31 +14,6 @@ function blockInit()
     $buildPath      = __DIR__ . '/build';
 
     wp_register_block_types_from_metadata_collection( $buildPath, $manifestPath );
-
-    /**
-     * PHP Only blocks
-     */
-    register_block_type(
-        'tsjippy/displayname',
-        array(
-            'title'           => __( 'Display Name', '%TEXTDOMAIN%' ),
-            'apiVersion' => 3,
-            'attributes'      => array(
-                'size'    => array(
-                    'label'   => __( 'Size', '%TEXTDOMAIN%' ),
-                    'type'    => 'string',
-                    'enum'    => array( 'small', 'medium', 'large' ),
-                    'default' => 'medium',
-                ),
-            ),
-            'render_callback' => __NAMESPACE__ . '\displayName',
-            'supports'        => array(
-                'autoRegister' => true,
-            ),
-            "category" => "form-blocks",
-            "icon"     => "caution",
-        )
-    );
 }
 
 /**

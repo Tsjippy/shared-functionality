@@ -1,6 +1,25 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'displayname' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'tsjippy/displayname',
+		'version' => '0.1.0',
+		'title' => 'Display Name',
+		'category' => 'text',
+		'icon' => 'overlay-text',
+		'description' => 'Display the name of the current user.',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'textdomain' => 'tsjippy',
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
 	'show_categories' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
