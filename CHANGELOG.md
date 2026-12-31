@@ -7,9 +7,14 @@
 ### Changed
 
 ### Fixed
-- displayname block
 
 ### Updated
+
+## [11.4.4] - 2026-12-31
+
+
+### Fixed
+- displayname block
 
 ## [11.4.3] - 2026-12-31
 
