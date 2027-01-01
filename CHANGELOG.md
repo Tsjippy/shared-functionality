@@ -7,9 +7,14 @@
 ### Changed
 
 ### Fixed
-- nice selects on admin pages
 
 ### Updated
+
+## [11.4.6] - 2027-01-01
+
+
+### Fixed
+- nice selects on admin pages
 
 ## [11.4.5] - 2027-01-01
 
