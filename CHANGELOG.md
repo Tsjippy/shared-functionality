@@ -7,6 +7,7 @@
 ### Changed
 
 ### Fixed
+- nice selects on admin pages
 
 ### Updated
 
