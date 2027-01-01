@@ -61,7 +61,7 @@ class Github
         }
 
         if (empty($this->token)) {
-            $this->token    = $settings['token'] ?? false;
+            $this->token    = SETTINGS['token'] ?? false;
 
             if (!$this->token) {
                 return new WP_Error('Github', 'Please set a Github token');

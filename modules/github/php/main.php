@@ -97,7 +97,7 @@ function showPluginUpdate($transient)
     return $transient;
 }
 
- ;
+define(__NAMESPACE__ . '\SETTINGS', get_option('tsjippy_github_settings', []));
 
 add_filter('upgrader_pre_download', function ($reply, $package, $upgrader, $args) {
     if (str_contains($package, "https://github.com/Tsjippy/")) {
