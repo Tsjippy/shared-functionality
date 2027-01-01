@@ -7,6 +7,7 @@
 ### Changed
 
 ### Fixed
+- displaychildren function
 
 ### Updated
 
