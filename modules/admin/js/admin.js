@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
   //add niceselects
   document.querySelectorAll("select:not(.nonice)").forEach(function (select) {
     if (select._niceSelect == undefined) {
-      NiceSelect(select, { searchable: true });
+      select._niceSelect = new NiceSelect(select, { searchable: true });
     }
   });
 
