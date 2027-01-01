@@ -21,9 +21,9 @@ add_action('rest_api_init', function () {
  * Displays the children of a post based on the provided request parameters.
  *
  * @param \WP_REST_Request $wpRestRequest The REST request object.
- * @return array The list of child posts.
+ * @return string The list of child posts.
  */
 function showChildren($wpRestRequest)
 {
-    return displayChildren($wpRestRequest->get_params());
+    return displayChildren($wpRestRequest->get_params(), true);
 }

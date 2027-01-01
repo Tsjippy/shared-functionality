@@ -57,8 +57,11 @@ function displayCategories($attributes)
  * Displays the children of the current page
  *
  * @param    array    $attributes    The block attributes
+ * @param    bool     $echo          Print to screen or return html
+ * 
+ * @return   void|string
  */
-function displayChildren($attributes)
+function displayChildren($attributes, $echo=true)
 {
     if (is_archive()) {
         return;
@@ -106,6 +109,10 @@ function displayChildren($attributes)
             }
         }
 
+        if(!current_user_can( 'view_post', $parentId ) ){
+            return;
+        }
+
         $html    = wp_list_pages(array(
             'depth'        => $depth,
             'child_of'     => $parentId,
@@ -139,7 +146,11 @@ function displayChildren($attributes)
             <ul><?php echo wp_kses_post($html); ?></ul>
         </div>
         <?php
-        return;
+        if ($echo) {
+            echo $html;
+        } else {
+            return $html;
+        }
     }
 
     return;
