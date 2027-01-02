@@ -7,6 +7,7 @@
 ### Changed
 
 ### Fixed
+- some security issues
 
 ### Updated
 
