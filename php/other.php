@@ -77,23 +77,6 @@ function customExcerpt($excerpt, $post = null)
     return apply_filters('wp_trim_excerpt', $excerpt, $rawExcerpt);
 }
 
-//Remove the password protect of a page for logged in users
-add_filter('post_password_required', __NAMESPACE__ . '\removePostPassword', 10, 2);
-/**
- * Remove the password protect of a page for logged in users
- * @param bool $returned Whether the post is password protected. Default true.
- * @param \WP_Post $post The post being checked.
- * @return bool Whether the post is password protected. Default true.
- */
-function removePostPassword($returned, $post)
-{
-    // Override it for logged in users:
-    if ($returned && is_user_logged_in())
-        $returned = false;
-
-    return $returned;
-}
-
 // Make sure only the rest api response is echood and nothing else
 add_filter('rest_request_after_callbacks', __NAMESPACE__ . '\cleanOutput');
 /**

@@ -56,7 +56,7 @@ function removeDocumentPermissions()
      */
     if (is_numeric($libraryId)) {
         // phpcs:ignore
-        return current_user_can('edit_post', $libraryId);
+        return current_user_can('delete_post', $libraryId);
     }
 
     /**

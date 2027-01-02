@@ -63,36 +63,66 @@ add_action('edit_user_profile-update', __NAMESPACE__ . '\saveExtraUserRoles');
  */
 function saveExtraUserRoles($userId, $newRoles = [])
 {
-    $user         = get_userdata($userId);
-    $userRoles    = array_flip($user->roles);
-    // phpcs:ignore
+    // Check if the current user can edit this user.
+    if (!current_user_can('edit_user', $userId)) {
+        return false;
+    }
+
+    $user = get_userdata($userId);
+
+    if (!$user) {
+        return false;
+    }
+
+    $userRoles = array_fill_keys($user->roles, true);
+
+    // Get submitted roles.
     if (empty($newRoles) && !empty($_POST['roles'])) {
-        // phpcs:ignore
-        $newRoles = sanitize( (array)$_POST['roles']);
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $newRoles = (array) $_POST['roles'];
+    }
+
+    $newRoles = array_map('sanitize_key', (array) $newRoles);
+    $newRoles = array_values(array_unique($newRoles));
+
+    // Check permission to promote users.
+    if (!current_user_can('promote_user', $userId)) {
+        return false;
+    }
+
+    // Prevent assigning roles the current user cannot assign.
+    $editableRoles = array_keys(get_editable_roles());
+
+    foreach ($newRoles as $role) {
+        if (!in_array($role, $editableRoles, true)) {
+            return false;
+        }
     }
 
     /**
-     * Runs after the roles of an user got changed
-     * 
-     * @param WP_User $user     The WP user object
-     * @param array   $newRoles The updated roles for the user
+     * Runs after the roles of a user got changed.
+     *
+     * @param WP_User $user     The WP user object.
+     * @param array   $newRoles The updated roles.
      */
-    do_action('tsjippy-roles-changed', $user, $newRoles);
-
-    //add new roles
-    foreach ($newRoles as $key => $role) {
-        //If the role is set, and the user does not have the role currently
-        if (!isset($userRoles[$key])) {
-            $user->add_role($key);
+    
+    // Add new roles.
+    foreach ($newRoles as $role) {
+        if (!isset($userRoles[$role])) {
+            $user->add_role($role);
         }
     }
 
-    foreach ($userRoles as $role) {
-        //If the role is not set, but the user has the role currently
-        if (!isset($newRoles[$role])) {
+    // Remove old roles.
+    foreach (array_keys($userRoles) as $role) {
+        if (!in_array($role, $newRoles, true)) {
             $user->remove_role($role);
         }
     }
+
+    do_action('tsjippy-roles-changed', $user, $newRoles);
+
+    return true;
 }
 
 add_filter('tsjippy-user-management-role-description', __NAMESPACE__ . '\roleDescriptions', 10, 2);

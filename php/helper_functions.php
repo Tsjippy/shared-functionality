@@ -174,9 +174,9 @@ function getCurrentUrl()
 
 /**
  * Transforms an url to a path
- * @param     string        $url             The url to be transformed
+ * @param     string        $url The url to be transformed
  *
- * @return    string                        The path
+ * @return    string             The path
  */
 function urlToPath($url)
 {
@@ -194,7 +194,10 @@ function urlToPath($url)
     $url        = str_replace(['https://', 'http://'], '', urldecode($url));
     $url        = explode('?', $url)[0];
 
-    return str_replace(trailingslashit($siteUrl), str_replace('\\', '/', ABSPATH), $url);
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    $baseDir = get_home_path();
+
+    return str_replace(trailingslashit($siteUrl), $baseDir, $url);
 }
 
 /**

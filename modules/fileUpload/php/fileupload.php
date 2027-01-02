@@ -50,6 +50,7 @@ function ajaxUploadFiles()
     $name         = '';
     $key          = '';
     foreach(array_keys($_POST) as $key){
+        $key = TSJIPPY\sanitize($key);
         if(str_ends_with($key, '-files')){
             $name   = str_replace('-files', '', $key);
             break;
