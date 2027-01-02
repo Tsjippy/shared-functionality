@@ -7,9 +7,14 @@
 ### Changed
 
 ### Fixed
-- some security issues
 
 ### Updated
+
+## [11.4.7] - 2027-01-02
+
+
+### Fixed
+- some security issues
 
 ## [11.4.6] - 2027-01-01
 
